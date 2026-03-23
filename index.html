@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Country Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+
+  <div class="container">
+    <h1>Country Explorer<span class="accent">.</span></h1>
+    <p class="subtitle">Facts, flags & figures — powered by RestCountries</p>
+
+    <!-- Search -->
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Search any country…" autocomplete="off" />
+      <button id="randomBtn" title="Random country">🌍</button>
+    </div>
+
+    <!-- Loader -->
+    <div class="loader" id="loader" hidden>
+      <div class="spinner"></div>
+      <span>Loading…</span>
+    </div>
+
+    <!-- Error -->
+    <div class="error" id="error" hidden></div>
+
+    <!-- Search Results Grid -->
+    <div class="results-grid" id="resultsGrid" hidden></div>
+
+    <!-- Detail Card -->
+    <div class="detail-card" id="detailCard" hidden>
+      <div class="detail-flag-wrap">
+        <img id="detailFlag" src="" alt="" />
+        <div class="detail-flag-overlay">
+          <span class="detail-region" id="detailRegion"></span>
+        </div>
+      </div>
+
+      <div class="detail-body">
+        <div class="detail-header">
+          <div>
+            <h2 id="detailName"></h2>
+            <p class="detail-native" id="detailNative"></p>
+          </div>
+          <span class="detail-emoji" id="detailEmoji"></span>
+        </div>
+
+        <div class="detail-grid">
+          <div class="detail-item">
+            <span class="detail-label">Capital</span>
+            <span class="detail-value" id="detailCapital"></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Population</span>
+            <span class="detail-value" id="detailPopulation"></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Area</span>
+            <span class="detail-value" id="detailArea"></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Subregion</span>
+            <span class="detail-value" id="detailSubregion"></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Currency</span>
+            <span class="detail-value" id="detailCurrency"></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Languages</span>
+            <span class="detail-value" id="detailLanguages"></span>
+          </div>
+        </div>
+
+        <div class="borders-wrap" id="bordersWrap" hidden>
+          <span class="detail-label">Borders</span>
+          <div class="borders" id="borders"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
