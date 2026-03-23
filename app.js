@@ -1,5 +1,5 @@
 const API = 'https://restcountries.com/v3.1';
-const FIELDS = 'fields=name,flags,capital,population,area,currencies,languages,region,subregion,borders,cca2,cca3,translations';
+const FIELDS = 'fields=name,flags,capital,population,area,currencies,languages,region,borders,cca3'; // max 10 fields
 
 let allCountries = [];
 
@@ -84,12 +84,12 @@ function renderDetail(country) {
   document.getElementById('detailFlag').alt = `Flag of ${country.name.common}`;
   document.getElementById('detailName').textContent = country.name.common;
   document.getElementById('detailNative').textContent = getNativeName(country);
-  document.getElementById('detailEmoji').textContent = country.flags?.alt ? '' : getFlagEmoji(country.cca2);
-  document.getElementById('detailRegion').textContent = [country.region, country.subregion].filter(Boolean).join(' · ');
+  document.getElementById('detailEmoji').textContent = '';
+  document.getElementById('detailRegion').textContent = country.region || '';
   document.getElementById('detailCapital').textContent = getCapital(country);
   document.getElementById('detailPopulation').textContent = formatNumber(country.population);
   document.getElementById('detailArea').textContent = formatArea(country.area);
-  document.getElementById('detailSubregion').textContent = country.subregion || '—';
+  document.getElementById('detailSubregion').textContent = '—';
   document.getElementById('detailCurrency').textContent = getCurrencies(country);
   document.getElementById('detailLanguages').textContent = getLanguages(country);
 
